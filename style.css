@@ -1,0 +1,80 @@
+:root{
+  --bg:#0a0b1a;
+  --text:#e4e8ff;
+  --muted:#aab3ffcc;
+  --panel:rgba(255,255,255,0.06);
+  --accent1:#74b9ff;
+  --accent2:#a29bfe;
+  --accent3:#81ecec;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.65 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Color Emoji";
+  overflow-x:hidden;
+}
+a{color:var(--accent1);text-decoration:none}
+a:hover{text-shadow:0 0 10px rgba(116,185,255,.5)}
+
+.canvas-bg{position:fixed;inset:0;z-index:-1;}
+
+.nav{
+  position:sticky;top:0;z-index:10;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  background:linear-gradient(180deg, rgba(0,0,0,.65), rgba(0,0,0,.2));
+  backdrop-filter: blur(10px);
+}
+.nav .inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;
+}
+.brand{
+  font-weight:900; letter-spacing:.4px; font-size:20px;
+  background:linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+  text-shadow:0 0 24px rgba(124,199,255,.35);
+}
+.nav a{color:var(--text);opacity:.85;margin-left:16px;font-weight:600}
+.nav a.active{color:var(--accent1)}
+
+.container{width:min(1000px,90vw);margin:0 auto}
+.hero{padding:64px 0 18px;text-align:center}
+h1{
+  font-size: clamp(32px,5vw,56px); line-height:1.05; margin:0 0 8px;
+  background:linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+  text-shadow:0 0 40px rgba(124,199,255,.35);
+}
+.subtitle{color:var(--muted)}
+.section{padding:24px 0 64px}
+.card{
+  background:var(--panel);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 8px 50px rgba(0,0,0,.35);
+}
+
+.prose{max-width:900px;margin:20px auto 0}
+.prose h2,.prose h3{margin:18px 0 8px;
+  background:linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+}
+.prose p{color:#c9d0ff}
+.prose blockquote{border-left:3px solid var(--accent2);padding-left:12px;color:#cfe6ff99}
+
+.footer{padding:28px 0 40px;text-align:center;color:#93a0d8}
+
+.fade-in{animation:fadeIn .7s ease forwards; opacity:0; transform:translateY(8px)}
+@keyframes fadeIn{to{opacity:1; transform:translateY(0)}}
+
+.btn{
+  display:inline-block; padding:10px 16px; border-radius:12px;
+  background:linear-gradient(90deg, rgba(124,199,255,.15), rgba(158,163,255,.15));
+  border:1px solid rgba(124,199,255,.35); color:var(--text); font-weight:700;
+}
+.btn:hover{box-shadow:0 6px 24px rgba(124,199,255,.25)}
